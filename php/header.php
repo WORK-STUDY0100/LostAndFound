@@ -35,12 +35,12 @@ $faviconSvg = rawurlencode($brandSvgRaw);
                 </linearGradient>
             </defs>
             <rect width="64" height="64" rx="16" fill="url(#navBgG)"/>
-            <!-- قبعة التخرج -->
+            <!-- Graduation Icon -->
             <polygon points="32,9 53,18 32,27 11,18" fill="#f8fafc"/>
             <path d="M20,22.5 L20,28.5 C20,31.5 44,31.5 44,28.5 L44,22.5 L32,27.5 Z" fill="#cbd5e1"/>
             <line x1="50" y1="19.5" x2="50" y2="28" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/>
             <circle cx="50" cy="29.5" r="2.2" fill="#fbbf24"/>
-            <!-- عدسة البحث -->
+            <!-- Search Icon -->
             <circle cx="29" cy="41" r="10.5" fill="none" stroke="url(#navLensG)" stroke-width="4.8"/>
             <circle cx="29" cy="41" r="5" fill="#38bdf8" fill-opacity="0.2"/>
             <line x1="37" y1="49" x2="47" y2="57" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>

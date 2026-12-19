@@ -16,7 +16,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     verifyCsrf();
     $action = $_POST["action"] ?? "";
 
-    // 1. إدارة الإعلانات (Returned / Delete)
+    // 1. Mark item as returned or delete report
     $id = filter_input(INPUT_POST, "item_id", FILTER_VALIDATE_INT);
     if ($id && in_array($action, ["returned", "delete"], true)) {
         $stmt = $pdo->prepare("SELECT id, image_path FROM items WHERE id = ? AND user_id = ?");
@@ -38,7 +38,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         exit;
     }
 
-    // 2. تعديل الاسم والصورة أو الأفاتار
+    // 2. Update profile name or avatar
     if ($action === "update_profile") {
         $newName = trim(preg_replace('/\s+/', " ", $_POST["name"] ?? ""));
         $selectedPreset = $_POST["preset_avatar"] ?? "";
@@ -50,7 +50,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             exit;
         }
 
-        // فحص رفع صورة شخصية
+        // Handle avatar upload or preset selection
         if (isset($_FILES["custom_avatar"]) && $_FILES["custom_avatar"]["error"] !== UPLOAD_ERR_NO_FILE) {
             $file = $_FILES["custom_avatar"];
             $info = ($file["error"] === UPLOAD_ERR_OK && is_uploaded_file($file["tmp_name"])) ? @getimagesize($file["tmp_name"]) : false;
@@ -85,7 +85,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         exit;
     }
 
-    // 3. إرسال كود OTP لتغيير الباسورد
+    // 3. Send OTP for password change
     if ($action === "send_pw_otp") {
         $otp = (string)random_int(100000, 999999);
         $expires = date("Y-m-d H:i:s", time() + 600);
@@ -101,7 +101,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         exit;
     }
 
-    // 4. تأكيد الكود وتغيير الباسورد
+    // 4. Change password using OTP
     if ($action === "change_password") {
         $code = trim($_POST["otp_code"] ?? "");
         $newPass = $_POST["new_password"] ?? "";
@@ -146,7 +146,7 @@ $stmt = $pdo->prepare("SELECT * FROM items WHERE user_id = ? ORDER BY created_at
 $stmt->execute([$userId]);
 $items = $stmt->fetchAll();
 
-// الرسائل الواردة (Received)
+// Messages inbox (Received)
 $msgStmt = $pdo->prepare(
     "SELECT messages.*, items.title AS item_title, items.item_type AS item_type, items.status AS item_status,
             users.name AS sender_name, users.email AS sender_email
@@ -159,7 +159,7 @@ $msgStmt = $pdo->prepare(
 $msgStmt->execute([$userId]);
 $inbox = $msgStmt->fetchAll();
 
-// الرسائل الصادرة (Sent)
+// Messages sent (Sent)
 $sentStmt = $pdo->prepare(
     "SELECT messages.*, items.title AS item_title, items.item_type AS item_type, items.status AS item_status,
             users.name AS receiver_name, users.email AS receiver_email
@@ -194,7 +194,7 @@ require __DIR__ . "/php/header.php";
         </div>
     </div>
 
-    <!-- قسم تعديل البروفايل واختيار الأفاتار -->
+    <!-- Edit Profile Panel -->
     <div id="editProfilePanel" class="sub-panel is-hidden">
         <h3>Edit Your Profile</h3>
         <form method="POST" enctype="multipart/form-data">
@@ -221,7 +221,7 @@ require __DIR__ . "/php/header.php";
         </form>
     </div>
 
-    <!-- قسم الإعدادات (الترس): تغيير الباسورد بـ OTP + تسجيل الخروج -->
+    <!-- Account Settings Panel -->
     <div id="settingsPanel" class="sub-panel <?= $openSettings ? '' : 'is-hidden' ?>">
         <h3>Account Settings</h3>
         <div>
