@@ -1,0 +1,238 @@
+.btn {
+    display: inline-block;
+    padding: 12px 19px;
+    border: 0;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    color: #fff;
+    background: var(--btn-bg);
+    box-shadow: var(--btn-shadow);
+    transition: .2s;
+}
+
+.btn:hover {
+    background: var(--btn-hover-bg);
+    transform: translateY(-1px);
+}
+
+.btn-sm {
+    padding: 8px 14px;
+    font-size: 13px;
+}
+
+.btn-outline {
+    border: 1px solid var(--outline-border);
+    color: var(--outline-text);
+    background: transparent;
+    box-shadow: none;
+}
+
+.btn-outline:hover {
+    background: var(--outline-hover-bg);
+}
+
+.btn-soft {
+    color: var(--soft-text);
+    background: var(--soft-bg);
+    box-shadow: 0 0 0 1px var(--soft-ring);
+}
+
+.btn-soft:hover {
+    background: var(--soft-hover-bg);
+}
+
+.btn-danger {
+    background: var(--danger);
+    box-shadow: none;
+}
+
+.btn-danger:hover {
+    background: var(--danger-dark);
+}
+
+.link-strong {
+    font-weight: 700;
+    color: var(--blue);
+}
+
+/* ---------- status tags ---------- */
+
+.tag {
+    display: inline-block;
+    padding: 3px 8px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.tag.lost {
+    color: var(--lost-text);
+    border-color: var(--lost-border);
+    background: var(--lost-bg);
+}
+
+.tag.found {
+    color: var(--found-text);
+    border-color: var(--found-border);
+    background: var(--found-bg);
+}
+
+.tag.returned {
+    color: var(--returned-text);
+    border-color: var(--returned-border);
+    background: var(--returned-bg);
+}
+
+.tag.mine {
+    color: var(--mine-text);
+    background: var(--mine-bg);
+}
+
+/* ---------- alerts ---------- */
+
+.error,
+.alert {
+    margin: 12px 0;
+    padding: 12px 15px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    animation: fade-up .35s ease both;
+}
+
+.error {
+    color: var(--danger-text);
+    border-color: var(--danger-border);
+    background: var(--danger-bg);
+}
+
+.alert-success {
+    color: var(--success-text);
+    border-color: var(--success-border);
+    background: var(--success-bg);
+}
+
+/* ---------- headings ---------- */
+
+.page-heading {
+    padding: 32px 0 22px;
+}
+
+.page-heading h1 {
+    margin: 0;
+    font-size: 36px;
+}
+
+.page-heading p:last-child {
+    color: var(--muted);
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 28px 0 20px;
+}
+
+.section-title h2 {
+    margin: 0;
+    font-size: 27px;
+}
+
+.section-title > a:not(.btn) {
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--blue);
+}
+
+/* ---------- empty state ---------- */
+
+.empty {
+    margin: 25px 0 50px;
+    padding: 38px;
+    border-radius: 12px;
+    text-align: center;
+    background: var(--surface-sunken);
+}
+
+.empty p {
+    color: var(--muted);
+}
+
+/* ---------- tables + row actions ---------- */
+
+.table-wrap {
+    margin: 15px 0 45px;
+    overflow-x: auto;
+}
+
+td a {
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--blue);
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.actions form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.mini {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    min-width: 72px;
+    padding: 0 11px;
+    border: 0;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    color: var(--mini-text);
+    background: var(--soft-bg);
+    box-shadow: 0 0 0 1px var(--soft-ring);
+}
+
+.mini:hover {
+    background: var(--soft-hover-bg);
+}
+
+.mini.delete {
+    color: var(--danger-text);
+    background: var(--danger-bg);
+    box-shadow: 0 0 0 1px var(--danger-border);
+}
+
+.is-hidden {
+    display: none;
+}
+/* ---------- responsive ---------- */
+
+@media (max-width: 520px) {
+    .page-heading h1 {
+        font-size: 29px;
+    }
+
+    .section-title {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

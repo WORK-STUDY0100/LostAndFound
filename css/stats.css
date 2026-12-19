@@ -1,0 +1,152 @@
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 20px 0 35px;
+}
+
+.stat-card {
+    --stat-bg: var(--surface-sunken);
+    --stat-border: var(--border);
+    --stat-label: var(--muted);
+    --stat-value: var(--navy);
+    --stat-note: #475569;
+    padding: 20px;
+    border: 1px solid var(--stat-border);
+    border-radius: 14px;
+    text-align: center;
+    background: var(--stat-bg);
+    animation: fade-up .45s ease both;
+}
+
+.stat-card span {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--stat-label);
+}
+
+.stat-card h2 {
+    margin: 6px 0 0;
+    font-size: 32px;
+    color: var(--stat-value);
+}
+
+.stat-card h3 {
+    margin: 0;
+    font-size: 30px;
+    color: var(--stat-value);
+}
+
+.stat-card p {
+    margin: 5px 0 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--stat-label);
+}
+
+.stat-card small {
+    color: var(--stat-note);
+}
+
+.stat-card--lost {
+    --stat-bg: #fef2f2;
+    --stat-border: #fecaca;
+    --stat-label: #b91c1c;
+    --stat-value: #dc2626;
+}
+
+.stat-card--found {
+    --stat-bg: #f0fdf4;
+    --stat-border: #bbf7d0;
+    --stat-label: #15803d;
+    --stat-value: #16a34a;
+}
+
+.stat-card--rate {
+    --stat-bg: #eff6ff;
+    --stat-border: #bfdbfe;
+    --stat-label: #1d4ed8;
+    --stat-value: #2563eb;
+}
+
+/* dark mode: every card goes back to the neutral palette */
+.dark-theme .stat-card {
+    --stat-bg: var(--surface-sunken);
+    --stat-border: var(--border);
+    --stat-label: var(--muted);
+    --stat-value: var(--heading);
+    --stat-note: var(--text);
+}
+
+.dark-theme .stat-card--lost {
+    --stat-bg: rgba(239, 68, 68, .12);
+    --stat-border: rgba(239, 68, 68, .35);
+    --stat-label: #fca5a5;
+    --stat-value: #f87171;
+}
+
+.dark-theme .stat-card--found {
+    --stat-bg: rgba(34, 197, 94, .12);
+    --stat-border: rgba(34, 197, 94, .35);
+    --stat-label: #86efac;
+    --stat-value: #4ade80;
+}
+
+.dark-theme .stat-card--rate {
+    --stat-bg: rgba(59, 130, 246, .12);
+    --stat-border: rgba(59, 130, 246, .35);
+    --stat-label: #93c5fd;
+    --stat-value: #60a5fa;
+}
+
+/* ---------- charts ---------- */
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.chart-card {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    animation: fade-up .45s ease both;
+}
+
+.chart-box {
+    position: relative;
+    width: 100%;
+    margin: auto 0;
+}
+
+.chart-card h3 {
+    margin: 0 0 14px;
+    color: var(--navy);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 800px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* dashboard variant: as many columns as fit (declared after the media rules) */
+.stats-grid--auto {
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    margin-bottom: 28px;
+}
+

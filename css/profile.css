@@ -1,0 +1,158 @@
+.account-card {
+    position: relative;
+    margin: 24px 0 35px;
+    padding: 26px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface-alt);
+    box-shadow: var(--shadow-sm);
+    animation: fade-up .45s ease both;
+}
+
+.account-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-right: 52px;
+}
+
+.account-header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+.account-email {
+    margin: 2px 0 10px;
+}
+
+.profile-big-avatar {
+    width: 84px;
+    height: 84px;
+    border: 3px solid var(--avatar-ring);
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: var(--avatar-shadow);
+}
+
+.gear-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--input-border);
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--navy);
+    background: var(--surface);
+    transition: .2s;
+}
+
+.gear-btn:hover {
+    border-color: var(--gear-hover-bg);
+    color: var(--gear-hover-text);
+    background: var(--gear-hover-bg);
+    transform: rotate(30deg);
+}
+
+/* ---------- edit / settings panels ---------- */
+
+.sub-panel {
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.sub-panel h3 {
+    margin: 0 0 12px;
+    color: var(--navy);
+}
+
+.settings-title {
+    margin: 0 0 8px;
+    font-weight: 700;
+}
+
+.otp-request {
+    margin-bottom: 12px;
+}
+
+.btn-save {
+    margin-top: 16px;
+}
+
+.btn-verify {
+    margin-top: 10px;
+}
+
+/* ---------- avatar picker ---------- */
+
+.avatar-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.avatar-choice {
+    padding: 2px;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    background: none;
+    transition: .15s;
+}
+
+.avatar-choice img {
+    display: block;
+    width: 100%;
+    border-radius: 50%;
+}
+
+.avatar-choice:hover,
+.avatar-choice.selected {
+    border-color: var(--blue);
+    transform: scale(1.08);
+}
+
+/* ---------- theme picker ---------- */
+
+.theme-divider {
+    margin: 18px 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+}
+
+/* ---------- inbox / sent messages ---------- */
+
+.msg-card {
+    margin-bottom: 12px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.msg-card small {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--muted);
+}
+
+.msg-card p {
+    margin: 6px 0 0;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 700px) {
+    .avatar-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}

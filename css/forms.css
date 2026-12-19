@@ -1,0 +1,181 @@
+.form-card,
+.auth-card {
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+    animation: fade-up .45s ease both;
+}
+
+.form-card form,
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-card {
+    max-width: 680px;
+    margin: 0 auto 50px;
+}
+
+.auth-wrap {
+    max-width: 470px;
+    margin: 35px auto 60px;
+}
+
+.auth-card h1 {
+    margin: 0;
+    font-size: 29px;
+}
+
+.auth-card .muted {
+    font-size: 14px;
+}
+
+.full {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.auth-bottom {
+    margin: 20px 0 0;
+    font-size: 14px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.auth-bottom a {
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--blue);
+}
+
+/* ---------- university header inside the auth card ---------- */
+
+.auth-uni-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 8px;
+}
+
+.auth-uni-header img {
+    flex-shrink: 0;
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+    filter: var(--logo-glow);
+}
+
+.auth-uni-header .eyebrow {
+    margin: 0;
+}
+
+/* ---------- login row, OTP field, small links ---------- */
+
+.login-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 8px 0 14px;
+}
+
+.login-options a {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--blue);
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 400;
+}
+
+.login-options .check {
+    margin: 0;
+}
+
+.check input {
+    width: auto;
+}
+
+.otp-input {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 6px;
+    text-align: center;
+}
+
+.auth-card form.form-resend {
+    margin-top: 10px;
+}
+
+.auth-card form.form-restart {
+    margin-top: 12px;
+    text-align: center;
+}
+
+.reset-note {
+    margin-bottom: 12px;
+}
+
+.link-button {
+    border: 0;
+    font-size: 13px;
+    text-decoration: underline;
+    cursor: pointer;
+    color: var(--blue);
+    background: none;
+}
+
+/* ---------- live password hints (register) ---------- */
+
+.password-hints {
+    margin-top: 6px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 12.5px;
+    background: var(--surface-sunken);
+}
+
+.password-hints p {
+    margin: 0 0 6px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.password-hints ul {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--muted);
+}
+
+.password-hints li {
+    margin: 3px 0;
+    transition: .2s;
+}
+
+.password-hints li.valid {
+    font-weight: 700;
+    color: var(--valid);
+}
+
+.password-hints li.invalid {
+    color: var(--danger);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 520px) {
+    .form-card,
+    .auth-card {
+        padding: 20px;
+    }
+}
